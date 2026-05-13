@@ -297,7 +297,7 @@ export default function Home() {
 
               <div className="bio-text">
                 <p>
-                  Arquitecto de soluciones especializado en la modernización de sistemas críticos — de arquitecturas monolíticas a ecosistemas a gran escala.
+                  Arquitecto de soluciones especializado en la modernización de sistemas críticos de arquitecturas monolíticas a ecosistemas a gran escala.
                 </p>
                 <p>
                   Mi trabajo se centra en el desarrollo Full-Stack, donde la integridad transaccional y la alta disponibilidad de datos son la prioridad.
