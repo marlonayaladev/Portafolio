@@ -242,10 +242,10 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lead">
-            Ingeniero de Software en Cotton Knit. Convierto sistemas críticos y
-            monolíticos en ecosistemas escalables, y construyo producto
-            Full-Stack con integridad transaccional, alta disponibilidad y foco
-            real en el negocio.
+            Ingeniero de Software en Cotton Knit y CEO de Codificado. Convierto
+            sistemas críticos y monolíticos en ecosistemas escalables, y
+            construyo producto Full-Stack con integridad transaccional, alta
+            disponibilidad y foco real en el negocio.
           </p>
 
           <div className="hero-actions">
