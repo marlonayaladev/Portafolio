@@ -95,8 +95,8 @@ export default function Projects() {
             </h2>
           </div>
           <p className="section-lead">
-            Diez proyectos entre producto, backend, cloud e IA. Filtra por
-            especialidad y abre cada caso para ver el detalle.
+            Siete proyectos en producción y varios más que no puedo mostrar.
+            Filtra por especialidad y abre cada caso para ver el detalle.
           </p>
         </div>
 
@@ -229,6 +229,59 @@ export default function Projects() {
             );
           })}
         </div>
+
+        <aside className="more-panel reveal" aria-labelledby="more-title">
+          <div className="more-copy">
+            <p className="kicker">
+              <span>+</span> Y hay más…
+            </p>
+            <h3 id="more-title" className="more-title">
+              Hay más trabajo que <em>no puedo mostrar.</em>
+            </h3>
+            <p className="more-text">
+              Parte de lo que hago vive bajo confidencialidad: sistemas
+              internos, plataformas para clientes y productos que todavía no
+              salen al público. Con <strong>+5 años de experiencia</strong>{" "}
+              construyendo software, lo que ves arriba es solo una parte de la
+              historia.
+            </p>
+            <ul className="more-stats" aria-label="En resumen">
+              <li>
+                <strong>+5</strong>
+                <span>años de experiencia</span>
+              </li>
+              <li>
+                <strong>7</strong>
+                <span>casos públicos aquí</span>
+              </li>
+              <li>
+                <strong>…</strong>
+                <span>y varios más de clientes</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="more-lock" aria-hidden="true">
+            {[
+              "Sistema interno · Sector textil",
+              "Plataforma para clientes",
+              "Producto en beta privada",
+              "Automatización & datos",
+            ].map((label) => (
+              <div key={label} className="more-tile">
+                <span className="more-tile-lines">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="more-tile-lock">
+                  <Lock width={16} height={16} />
+                </span>
+                <span className="more-tile-label">{label}</span>
+              </div>
+            ))}
+          </div>
+        </aside>
       </div>
 
       <ProjectDialog project={activeProject} onClose={() => setActiveId(null)} />

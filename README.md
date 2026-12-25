@@ -1,19 +1,29 @@
 # Marlon Ayala — Portafolio 2026
 
-Portafolio personal de **Marlon Ayala** (Juan Marlon Ayala Veintemilla), ingeniero de software y CEO de **Codificado**, Lima, Perú.
+Portafolio personal de **Marlon Ayala** (Juan Marlon Ayala Veintemilla), ingeniero de software en Lima, Perú. Desarrollador de Sistemas y Analista de Datos en **Cotton Knit** y CEO de **Codificado**.
 
-Rediseño completo con una identidad propia — *Atelier de sistemas*: tinta nocturna, cobre andino, lima eléctrica y azul cielo; tipografía editorial (Bricolage Grotesque, Instrument Serif, Instrument Sans, JetBrains Mono) y movimiento con propósito.
+El enfoque es **presentarse, no venderse**: una identidad propia — *Atelier de sistemas*: tinta nocturna, cobre andino, lima eléctrica y azul cielo; tipografía editorial (Bricolage Grotesque, Instrument Serif, Instrument Sans, JetBrains Mono) y movimiento con propósito.
 
-## Lo nuevo
+## Lo que incluye
 
 - **Hero editorial** con disco solar, recorte de Marlon, etiquetas flotantes con parallax y una constelación de nodos dibujada en `<canvas>` (pausable, con `IntersectionObserver` y `prefers-reduced-motion`).
+- **Medallas en el perfil**: Huawei ICT Academy, AWS Academy y 3× Hackathon Winner, con logos reales.
 - **Tema claro / oscuro** ("Papel" y "Noche") persistente en `localStorage`, sin parpadeo al cargar.
 - **Marquee de tecnologías** con control visible de pausa (WCAG 2.2.2).
-- **10 proyectos** con **filtros por especialidad** (Todos · Producto & Web · Backend & Datos · IA & Cloud). El filtrado usa la **View Transitions API** con fallback inmediato si el navegador no la soporta o el usuario pide menos movimiento.
+- **7 proyectos** con **filtros por especialidad** (Todos · Producto & Web · Sistemas & Datos · IA & Cloud). El filtrado usa la **View Transitions API** con fallback inmediato si el navegador no la soporta o el usuario pide menos movimiento:
+  1. **SysckNet** — sistema integral de gestión textil (portada ilustrativa; código y datos confidenciales).
+  2. **Coso** — app de escritorio para Windows (Tauri 2 + Rust + TypeScript), +142 usuarios activos y aportes de la comunidad.
+  3. **Campus Virtual** — Escuela de Material de Guerra y otras escuelas de la Villa Militar de Chorrillos.
+  4. **Que Buena Peli** — streaming legal con una suscripción + Pluto TV; adquirido por un cliente.
+  5. **App Cobrar** — cobranza para MYPES con WhatsApp y Yape; adquirida por varios emprendedores.
+  6. **LSP Live** — lengua de señas peruana en tiempo real; ganador de hackatón (S/ 3,000).
+  7. **Matemath** — migración de WordPress a React + Node.js (−60% LCP).
+- **"Y hay más…"**: panel después de los proyectos que cuenta, sin mostrarlo, el trabajo de clientes bajo confidencialidad (+5 años de experiencia).
 - **Casos de estudio en `<dialog>` nativo**: top layer, foco atrapado, `Esc`, cierre al hacer clic fuera (`closedby="any"` + fallback para Safari), animaciones de entrada/salida con `@starting-style`, `transition-behavior: allow-discrete` y `overlay`, carrusel con teclado (← →) y contador.
-- **Sección "Kipu" (demo)**: interfaz SaaS de contabilidad y cumplimiento tributario (SUNAT) para MYPES, con datos ficticios. Es una **demostración interactiva**; el producto real de Codificado es privado. Ruta: `/demo/contable`.
+- **Trayectoria**: primero los dos trabajos actuales (Cotton Knit y Codificado) con "Hoy" resaltado, etiqueta "Actual" y brillo animado; después el resto. Formación (Universidad de Lima) y certificaciones (Huawei ICT Academy, AWS Academy) con logos reales.
+- **Conecta conmigo**: sección de contacto personal (LinkedIn, GitHub y CV), sin lenguaje de ventas.
 - **Animaciones ligadas al scroll** con `animation-timeline: view()` (solo dentro de `@supports` y `prefers-reduced-motion: no-preference`; si no hay soporte, el contenido se muestra normal).
-- **Accesibilidad**: HTML semántico, skip link, foco visible, contraste AA verificado con axe-core (0 violaciones en ambos temas, diálogo y demo), soporte completo de movimiento reducido.
+- **Accesibilidad**: HTML semántico, skip link, foco visible, contraste AA verificado con axe-core (0 violaciones), soporte completo de movimiento reducido.
 - **SEO**: metadatos, Open Graph/Twitter con imagen `og.jpg` generada del hero, JSON-LD `Person`, favicon SVG propio.
 
 ## Stack
@@ -45,39 +55,38 @@ El sitio se exporta a `out/`. En Netlify (u otro hosting estático):
 ```text
 src/app/
   layout.tsx              # fuentes, metadatos, JSON-LD, script de tema
-  page.tsx                # una sola página: Hero, Enfoque, Proyectos, Stack, Trayectoria, Contacto
+  page.tsx                # Hero, Enfoque, Proyectos, Trayectoria, Conecta conmigo
   globals.css             # sistema de diseño completo (tokens, componentes, animaciones, responsive)
   icon.svg                # favicon
   data/
-    projects.ts           # los 10 proyectos (contenido, medios, categorías)
-    site.ts               # enfoque, stack, trayectoria, certificaciones, marquee
+    projects.ts           # los 7 proyectos (contenido, medios, categorías)
+    site.ts               # medallas, enfoque, trayectoria, certificaciones, marquee
   components/
     SiteHeader.tsx        # navegación fija + menú móvil
     ThemeToggle.tsx       # cambio de tema claro/oscuro
-    Hero.tsx              # canvas de nodos + parallax + hero
+    Hero.tsx              # canvas de nodos + parallax + hero + medallas
     Marquee.tsx           # cinta de tecnologías con pausa
-    Projects.tsx          # filtros + grid + View Transitions
+    Projects.tsx          # filtros + grid + panel "Y hay más…" + View Transitions
     ProjectDialog.tsx     # caso de estudio en <dialog> nativo
     LimaClock.tsx         # hora de Lima en vivo (America/Lima)
     Icons.tsx             # iconografía SVG inline
-  demo/contable/
-    page.tsx              # metadatos de la demo (noindex)
-    KipuDemo.tsx          # aplicación de demostración (Panel, Ingesta, SIRE, IGV & Renta)
-    kipu.css              # estilos aislados bajo .kp
 public/
   modelo.png              # recorte de Marlon para el hero
   Marlon-Ayala-CV.pdf     # CV descargable
   og.jpg                  # imagen Open Graph 1200×630
-  brands/                 # marca de Codificado usada en la sección de actualidad
-  projects/               # capturas optimizadas a WebP de los 10 proyectos
+  brands/                 # logos reales: AWS, Huawei, Universidad de Lima, Cotton Knit, marca de Codificado
+  projects/               # capturas optimizadas a WebP de los 7 proyectos
 ```
 
 ## Contenido y fuentes
 
-- Los proyectos **Kipu** (demo), **Matemath**, **LSP Live**, **VetWeb**, **Club**, **Huawei ICT Academy**, **J.A.R.V.I.S. 2.0**, **Coso**, **NovaSmart** y **Mikhuna** son proyectos propios. No se incluyen forks.
-- Las capturas de Kipu provienen de la ruta `/demo/contable` (datos ficticios). Las demás capturas son del propio portafolio, de los sitios públicos de cada proyecto o de los README de los repositorios de Marlon.
-- La trayectoria y formación se basan en la información pública de su perfil profesional y en el contenido del portafolio anterior.
-- `Kipu` es el nombre de demostración usado para la interfaz del SaaS contable; el producto real es privado.
+- **SysckNet**: las portadas (`syscknet-1.webp`, `syscknet-2.webp`) son ilustrativas, creadas a partir de la estructura real del aplicativo (áreas, módulos y fondo textil del propio sistema). No contienen datos ni capturas confidenciales.
+- **Coso**: datos públicos del proyecto (+142 usuarios activos y aportes de la comunidad). Capturas del sitio oficial.
+- **Campus Virtual**: captura de la pantalla de acceso institucional proporcionada por Marlon.
+- **Que Buena Peli**: proyecto adquirido por un cliente. Capturas de la interfaz del producto (marca de desarrollo en el repo: ULTRA), tomadas del repositorio local.
+- **App Cobrar**: proyecto adquirido por varios emprendedores. Capturas del sitio en producción.
+- **LSP Live** y **Matemath**: capturas propias del portafolio y de los repositorios de cada proyecto.
+- La trayectoria, formación y certificaciones se basan en la información pública del perfil profesional y en el contenido del portafolio anterior. No se incluyen forks.
 
 ## Créditos
 

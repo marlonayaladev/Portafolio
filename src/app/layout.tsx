@@ -34,9 +34,9 @@ const mono = JetBrains_Mono({
 });
 
 const SITE_URL = "https://marlonayala.netlify.app";
-const TITLE = "Marlon Ayala — CEO de Codificado · Ingeniero de Software Full-Stack";
+const TITLE = "Marlon Ayala — Ingeniero de Software | Lima, Perú";
 const DESCRIPTION =
-  "Portafolio de Marlon Ayala (marlonayaladev), CEO de Codificado e ingeniero de software en Lima, Perú. SaaS B2B de automatización contable y tributaria (SUNAT) para MYPES, arquitectura Full-Stack, modernización de sistemas críticos, cloud e IA.";
+  "Portafolio de Marlon Ayala (marlonayaladev), ingeniero de software en Lima, Perú. Desarrollador de Sistemas y Analista de Datos en Cotton Knit y CEO de Codificado. Sistemas empresariales, producto Full-Stack, cloud e IA.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,19 +52,19 @@ export const metadata: Metadata = {
     "Marlon Ayala",
     "marlonayaladev",
     "Juan Marlon Ayala Veintemilla",
-    "Codificado",
-    "CEO Codificado",
-    "SUNAT",
-    "contabilidad MYPE",
     "ingeniero de software",
+    "Cotton Knit",
+    "SysckNet",
+    "Codificado",
     "desarrollador full stack",
     "Lima",
     "Perú",
     "portafolio",
-    "React",
-    "Next.js",
-    "Node.js",
+    "C#",
     ".NET",
+    "React",
+    "Node.js",
+    "Next.js",
     "cloud",
     "inteligencia artificial",
     "Edge AI",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Marlon Ayala — Ingeniero de Software Full-Stack, Lima, Perú",
+        alt: "Marlon Ayala — Ingeniero de Software, Lima, Perú",
       },
     ],
   },
@@ -119,9 +119,9 @@ const PERSON_JSONLD = {
   name: "Marlon Ayala",
   alternateName: ["Juan Marlon Ayala Veintemilla", "marlonayaladev"],
   url: SITE_URL,
-  jobTitle: "CEO de Codificado · Ingeniero de Software Full-Stack",
+  jobTitle: "Ingeniero de Software · Desarrollador de Sistemas y Analista de Datos",
   description:
-    "Ingeniero de software y emprendedor tecnológico peruano, CEO de Codificado. Especializado en arquitectura Full-Stack, SaaS B2B, automatización contable y tributaria (SUNAT), cloud e inteligencia artificial.",
+    "Ingeniero de software peruano. Desarrollador de Sistemas y Analista de Datos en Cotton Knit, encargado de SysckNet, y CEO de Codificado. Especializado en sistemas empresariales, arquitectura Full-Stack, cloud e inteligencia artificial.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lima",
@@ -131,25 +131,29 @@ const PERSON_JSONLD = {
     "@type": "CollegeOrUniversity",
     name: "Universidad de Lima",
   },
-  worksFor: {
-    "@type": "Organization",
-    name: "Codificado",
-    url: "https://www.linkedin.com/company/codificado",
-    founder: { "@type": "Person", name: "Marlon Ayala" },
-    description:
-      "Firma peruana de ingeniería de software especializada en arquitectura Full-Stack y SaaS B2B.",
-  },
+  worksFor: [
+    { "@type": "Organization", name: "Cotton Knit" },
+    {
+      "@type": "Organization",
+      name: "Codificado",
+      url: "https://www.linkedin.com/company/codificado",
+      founder: { "@type": "Person", name: "Marlon Ayala" },
+      description:
+        "Firma peruana de ingeniería de software especializada en arquitectura Full-Stack y SaaS B2B.",
+    },
+  ],
   knowsAbout: [
+    "C# · .NET",
+    "SQL Server",
+    "Oracle",
     "React",
     "Next.js",
     "Node.js",
-    ".NET",
-    "SQL Server",
     "Cloud Computing",
     "Edge AI",
     "Arquitectura de software",
-    "Automatización contable y tributaria (SUNAT)",
     "SaaS B2B",
+    "Automatización contable y tributaria (SUNAT)",
   ],
   sameAs: [
     "https://github.com/marlonayaladev",

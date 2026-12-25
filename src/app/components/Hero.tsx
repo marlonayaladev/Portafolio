@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ArrowDown, Download, Github, Linkedin } from "./Icons";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { MEDALS } from "../data/site";
+import { ArrowDown, Download, Github, Linkedin, Trophy } from "./Icons";
 
 type NodeParticle = {
   x: number;
@@ -225,7 +226,7 @@ export default function Hero() {
         <div className="hero-copy">
           <p className="hero-eyebrow">
             <span className="hero-eyebrow-line" aria-hidden="true" />
-            Ingeniero de software · CEO de Codificado · Lima, Perú
+            Lima, Perú
           </p>
 
           <h1 className="hero-title" id="hero-title">
@@ -241,8 +242,8 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lead">
-            Ingeniero de software y CEO de Codificado. Convierto sistemas críticos
-            y monolíticos en ecosistemas escalables, y construyo producto
+            Ingeniero de Software en Cotton Knit. Convierto sistemas críticos y
+            monolíticos en ecosistemas escalables, y construyo producto
             Full-Stack con integridad transaccional, alta disponibilidad y foco
             real en el negocio.
           </p>
@@ -282,20 +283,37 @@ export default function Hero() {
             </a>
           </div>
 
-          <dl className="hero-stats">
-            <div>
-              <dt>+2 años</dt>
-              <dd>construyendo producto</dd>
-            </div>
-            <div>
-              <dt>−60%</dt>
-              <dd>LCP al migrar Matemath</dd>
-            </div>
-            <div>
-              <dt>100%</dt>
-              <dd>Edge AI en el navegador</dd>
-            </div>
-          </dl>
+          <ul className="medals" aria-label="Medallas y reconocimientos">
+            {MEDALS.map((medal) => (
+              <li
+                key={medal.id}
+                className={`medal medal--${medal.kind}`}
+                style={{ "--ribbon": medal.ribbon } as CSSProperties}
+              >
+                <span className="medal-badge" aria-hidden="true">
+                  {medal.kind === "gold" ? (
+                    <span className="medal-gold">
+                      <Trophy width={17} height={17} />
+                      <b>3×</b>
+                    </span>
+                  ) : (
+                    <img
+                      src={medal.logo}
+                      alt=""
+                      width={30}
+                      height={30}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </span>
+                <span className="medal-copy">
+                  <strong>{medal.title}</strong>
+                  <span>{medal.subtitle}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="hero-stage" ref={stageRef} aria-hidden="true">

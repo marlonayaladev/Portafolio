@@ -9,24 +9,30 @@ import {
   Compass,
   Download,
   Github,
-  GraduationCap,
   Layers,
   Linkedin,
   Workflow,
 } from "./components/Icons";
-import {
-  CERTIFICATIONS,
-  PILLARS,
-  SOCIALS,
-  STACK_GROUPS,
-  TIMELINE,
-} from "./data/site";
+import { CERTIFICATIONS, PILLARS, SOCIALS, TIMELINE } from "./data/site";
 
 const PILLAR_ICONS = {
   layers: Layers,
   workflow: Workflow,
   compass: Compass,
 } as const;
+
+/* Resalta "Hoy" dentro de los períodos para que se note qué es actual. */
+function Period({ value }: { value: string }) {
+  const [before, after] = value.split("Hoy");
+  if (after === undefined) return <>{value}</>;
+  return (
+    <>
+      {before}
+      <mark className="tl-now">Hoy</mark>
+      {after}
+    </>
+  );
+}
 
 export default function Home() {
   return (
@@ -62,9 +68,9 @@ export default function Home() {
                 </h2>
               </div>
               <p className="section-lead">
-                Mi trabajo vive donde se cruzan la arquitectura, los datos y el
-                producto. CEO de Codificado y estos son los tres principios con
-                los que abordo cada proyecto.
+                +5 años de experiencia construyendo software, donde se cruzan
+                la arquitectura, los datos y el negocio. Estos son los tres
+                principios con los que abordo cada proyecto.
               </p>
             </div>
 
@@ -94,52 +100,6 @@ export default function Home() {
                 );
               })}
             </div>
-
-            <article
-              className="now-card reveal"
-              aria-label="Codificado, firma de ingeniería de software"
-            >
-              <div className="now-brand">
-                <span className="now-logo">
-                  <img
-                    src="/brands/codificado-mark.svg"
-                    alt=""
-                    width={46}
-                    height={46}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <div>
-                  <p className="mono-label">Actualidad · Codificado</p>
-                  <h3>
-                    CEO &amp; Arquitecto de Software
-                    <span>Firma peruana de ingeniería · SaaS B2B</span>
-                  </h3>
-                </div>
-              </div>
-
-              <div className="now-meta">
-                <p>
-                  <strong>Nuestro SaaS contable</strong> automatiza los procesos
-                  vinculados a SUNAT de MYPES peruanas: de la ingesta de
-                  comprobantes al cumplimiento, sin doble digitación.
-                </p>
-                <p className="now-facts">
-                  Fundador desde 2025 · SaaS B2B · SUNAT · Multiempresa
-                </p>
-              </div>
-
-              <a
-                className="now-link"
-                href="/demo/contable"
-                target="_blank"
-                rel="noopener"
-              >
-                Probar la demo
-                <ArrowUpRight className="icon-ne" width={17} height={17} />
-              </a>
-            </article>
           </div>
         </section>
 
@@ -149,56 +109,7 @@ export default function Home() {
         <Projects />
 
         {/* ------------------------------------------------------------ */}
-        {/* 03 — Stack                                                   */}
-        {/* ------------------------------------------------------------ */}
-        <section
-          id="stack"
-          className="section stack"
-          aria-labelledby="stack-title"
-        >
-          <div className="container">
-            <div className="section-head reveal">
-              <div>
-                <p className="kicker">
-                  <span>03</span> Stack
-                </p>
-                <h2 id="stack-title" className="section-title">
-                  Herramientas con las que <em>construyo.</em>
-                </h2>
-              </div>
-              <p className="section-lead">
-                Elegidas por el problema, no por la moda. Del prototipo a
-                producción, de la interfaz a la base de datos.
-              </p>
-            </div>
-
-            <div className="stack-grid">
-              {STACK_GROUPS.map((group) => (
-                <div
-                  key={group.title}
-                  className="stack-group reveal"
-                  data-cat={group.accent}
-                >
-                  <div className="stack-group-head">
-                    <i className="stack-dot" aria-hidden="true" />
-                    <h3>{group.title}</h3>
-                    <span className="stack-count" aria-hidden="true">
-                      {String(group.items.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <ul className="stack-list">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------ */}
-        {/* 04 — Trayectoria                                             */}
+        {/* 03 — Trayectoria                                             */}
         {/* ------------------------------------------------------------ */}
         <section
           id="trayectoria"
@@ -209,16 +120,15 @@ export default function Home() {
             <div className="section-head reveal">
               <div>
                 <p className="kicker">
-                  <span>04</span> Trayectoria
+                  <span>03</span> Trayectoria
                 </p>
                 <h2 id="trayectoria-title" className="section-title">
                   Dónde he <em>sumado</em> kilómetros.
                 </h2>
               </div>
               <p className="section-lead">
-                Experiencia, formación y certificaciones. De freelance a
-                fundador, pasando por producto, banca de datos y sector
-                público.
+                Experiencia, formación y certificaciones. Primero lo que hago
+                hoy; después, el camino que me trajo hasta acá.
               </p>
             </div>
 
@@ -237,9 +147,29 @@ export default function Home() {
                       }`}
                       data-cat={item.accent}
                     >
-                      <p className="timeline-period">{item.period}</p>
+                      <p className="timeline-period">
+                        <Period value={item.period} />
+                        {item.current ? (
+                          <span className="tl-current-pill">
+                            <i aria-hidden="true" />
+                            Actual
+                          </span>
+                        ) : null}
+                      </p>
                       <div className="timeline-card">
                         <div className="timeline-head">
+                          {item.logo ? (
+                            <span className="tl-logo">
+                              <img
+                                src={item.logo}
+                                alt=""
+                                width={34}
+                                height={34}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </span>
+                          ) : null}
                           <h4>{item.role}</h4>
                           <span className="timeline-company">{item.company}</span>
                         </div>
@@ -255,11 +185,21 @@ export default function Home() {
                 </ol>
               </div>
 
-              <aside className="journey-side reveal" aria-label="Formación y certificaciones">
-                <div className="edu-card">
-                  <div className="edu-icon" aria-hidden="true">
-                    <GraduationCap width={22} height={22} />
-                  </div>
+              <aside
+                className="journey-side"
+                aria-label="Formación y certificaciones"
+              >
+                <div className="edu-card reveal">
+                  <span className="edu-logo">
+                    <img
+                      src="/brands/ulima.svg"
+                      alt="Universidad de Lima"
+                      width={540}
+                      height={133}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
                   <div>
                     <span className="mono-label">Formación</span>
                     <h3>Ingeniería de Software</h3>
@@ -268,16 +208,20 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="cert-card">
+                <div className="cert-card reveal">
                   <span className="mono-label">Certificaciones</span>
                   <ul>
                     {CERTIFICATIONS.map((cert) => (
                       <li key={cert.name}>
-                        <span
-                          className="cert-badge"
-                          data-cat={cert.accent}
-                        >
-                          {cert.org}
+                        <span className="cert-logo" data-cat={cert.accent}>
+                          <img
+                            src={cert.logo}
+                            alt={`Logo de ${cert.org}`}
+                            width={120}
+                            height={60}
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </span>
                         <div>
                           <strong>{cert.name}</strong>
@@ -288,7 +232,7 @@ export default function Home() {
                   </ul>
                 </div>
 
-                <div className="lang-card">
+                <div className="lang-card reveal">
                   <span className="mono-label">Idiomas</span>
                   <p>
                     Español <em>nativo</em>
@@ -302,7 +246,7 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------ */}
-        {/* 05 — Contacto                                                */}
+        {/* 04 — Conecta conmigo                                         */}
         {/* ------------------------------------------------------------ */}
         <section
           id="contacto"
@@ -317,14 +261,17 @@ export default function Home() {
 
               <div className="contact-content">
                 <p className="kicker">
-                  <span>05</span> Contacto
+                  <span>04</span> Conecta conmigo
                 </p>
                 <h2 id="contacto-title" className="contact-title">
-                  ¿Construimos algo que <em>aguante</em> producción?
+                  Conecta <em>conmigo.</em>
                 </h2>
                 <p className="contact-lead">
-                  Si tienes un producto por construir o un sistema que
-                  modernizar, conversemos. Respondo por LinkedIn y GitHub.
+                  Este portafolio es mi forma de presentarme. Si algo de lo que
+                  viste te gustó —o simplemente quieres conversar de sistemas,
+                  producto o una posible colaboración— escríbeme por LinkedIn o
+                  GitHub. Sin formularios ni discursos de ventas: solo un
+                  mensaje directo.
                 </p>
 
                 <div className="contact-actions">
@@ -335,7 +282,7 @@ export default function Home() {
                     rel="noopener noreferrer"
                   >
                     <Linkedin width={18} height={18} />
-                    Hablemos por LinkedIn
+                    Escríbeme por LinkedIn
                     <ArrowUpRight
                       className="icon-ne"
                       width={17}
@@ -360,7 +307,7 @@ export default function Home() {
                 <ul className="contact-meta" aria-label="Datos de contacto">
                   <li>
                     <i aria-hidden="true" />
-                    CEO de Codificado · Lima, Perú · UTC−5
+                    Lima, Perú · UTC−5
                   </li>
                   <li>Español nativo · Inglés técnico</li>
                   <li>Respuesta por LinkedIn o GitHub</li>
@@ -384,7 +331,7 @@ export default function Home() {
             </span>
             <div>
               <strong>Marlon Ayala</strong>
-              <span>CEO de Codificado · Ingeniero de Software</span>
+              <span>Ingeniero de Software · Lima, Perú</span>
             </div>
           </div>
 

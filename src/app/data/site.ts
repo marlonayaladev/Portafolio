@@ -6,6 +6,41 @@ export const SOCIALS = {
 
 export type AccentId = "web" | "backend" | "ia" | "neutral";
 
+export interface Medal {
+  id: string;
+  title: string;
+  subtitle: string;
+  kind: "logo" | "gold";
+  logo?: string;
+  ribbon: string;
+}
+
+export const MEDALS: Medal[] = [
+  {
+    id: "huawei",
+    title: "Huawei ICT Academy",
+    subtitle: "Cloud Infrastructure & AI Services",
+    kind: "logo",
+    logo: "/brands/huawei.svg",
+    ribbon: "#E60012",
+  },
+  {
+    id: "aws",
+    title: "AWS Academy",
+    subtitle: "Cloud",
+    kind: "logo",
+    logo: "/brands/aws.svg",
+    ribbon: "#F59E0B",
+  },
+  {
+    id: "hackathon",
+    title: "3× Hackathon Winner",
+    subtitle: "Tres hackatones ganadas en equipo",
+    kind: "gold",
+    ribbon: "#B93D12",
+  },
+];
+
 export interface Pillar {
   num: string;
   title: string;
@@ -35,73 +70,10 @@ export const PILLARS: Pillar[] = [
   {
     num: "03",
     title: "Producto con criterio",
-    text: "Como CEO de Codificado lidero una firma peruana de ingeniería de software. Construimos SaaS B2B: nuestra plataforma contable automatiza el cumplimiento tributario de MYPES peruanas ante SUNAT.",
+    text: "Como CEO de Codificado lidero una firma peruana de ingeniería de software. Construimos SaaS B2B —incluida una plataforma contable que automatiza procesos ante SUNAT para MYPES— y cuido cada entrega de principio a fin.",
     tags: ["CEO · Codificado", "SaaS B2B · SUNAT"],
     accent: "ia",
     icon: "compass",
-  },
-];
-
-export interface StackGroup {
-  title: string;
-  accent: AccentId;
-  items: string[];
-}
-
-export const STACK_GROUPS: StackGroup[] = [
-  {
-    title: "Interfaz",
-    accent: "web",
-    items: [
-      "React",
-      "Next.js",
-      "Astro",
-      "Vite",
-      "React Native",
-      "Expo",
-      "Tailwind CSS",
-      "Diseño responsive",
-    ],
-  },
-  {
-    title: "Servidor & datos",
-    accent: "backend",
-    items: [
-      "Node.js",
-      ".NET",
-      "SQL Server",
-      "MySQL",
-      "Firebase",
-      "Supabase",
-      "Power BI",
-      "APIs REST",
-    ],
-  },
-  {
-    title: "Cloud & IA",
-    accent: "ia",
-    items: [
-      "AWS Academy",
-      "Huawei Cloud",
-      "MediaPipe",
-      "Gemini",
-      "Ollama",
-      "Groq · Llama",
-      "Edge AI",
-    ],
-  },
-  {
-    title: "Criterio",
-    accent: "neutral",
-    items: [
-      "Arquitectura Full-Stack",
-      "SDLC",
-      "Migración legacy",
-      "Seguridad & RBAC",
-      "Web Vitals",
-      "Git & GitHub",
-      "Accesibilidad",
-    ],
   },
 ];
 
@@ -111,28 +83,32 @@ export interface TimelineItem {
   accent: AccentId;
   role: string;
   company: string;
+  logo?: string;
   text: string;
   tags: string[];
 }
 
+/* Primero los dos trabajos actuales (destacan), luego el resto en orden. */
 export const TIMELINE: TimelineItem[] = [
-  {
-    period: "May 2025 — Hoy",
-    current: true,
-    accent: "web",
-    role: "CEO & Arquitecto de Software",
-    company: "Codificado",
-    text: "Fundé y lidero una firma peruana de ingeniería de software especializada en SaaS B2B. Diseño la arquitectura de nuestra plataforma contable —automatización de procesos vinculados a SUNAT para MYPES— y lidero al equipo auditando cada entrega.",
-    tags: ["CEO", "SaaS B2B", "SUNAT"],
-  },
   {
     period: "May 2026 — Hoy",
     current: true,
     accent: "backend",
     role: "Desarrollador de Sistemas & Analista de Datos",
     company: "Cotton Knit",
-    text: "Desarrollo de sistemas y análisis de datos para el sector textil peruano.",
-    tags: ["Sistemas", "Datos"],
+    logo: "/brands/cotton-knit.webp",
+    text: "Desarrollo sistemas internos y análisis de datos para la operación textil. Estoy a cargo al 100% de SysckNet, el sistema del que dependen varias áreas de la empresa, y construyo nuevas funciones para automatizar sus procesos.",
+    tags: ["Sistemas", "Datos", "SysckNet"],
+  },
+  {
+    period: "May 2025 — Hoy",
+    current: true,
+    accent: "web",
+    role: "CEO & Arquitecto de Software",
+    company: "Codificado",
+    logo: "/brands/codificado-mark.svg",
+    text: "Fundé y lidero una firma peruana de ingeniería de software especializada en SaaS B2B. Diseño la arquitectura de nuestra plataforma contable —automatización de procesos vinculados a SUNAT para MYPES— y lidero al equipo auditando cada entrega.",
+    tags: ["CEO", "SaaS B2B", "SUNAT"],
   },
   {
     period: "Feb — Abr 2026",
@@ -165,6 +141,7 @@ export interface Certification {
   name: string;
   detail: string;
   accent: AccentId;
+  logo: string;
 }
 
 export const CERTIFICATIONS: Certification[] = [
@@ -173,26 +150,28 @@ export const CERTIFICATIONS: Certification[] = [
     name: "Huawei ICT Academy",
     detail: "Cloud Infrastructure & AI Services · 2026",
     accent: "backend",
+    logo: "/brands/huawei.svg",
   },
   {
     org: "AWS",
     name: "AWS Academy",
     detail: "Cloud · 2026",
     accent: "ia",
+    logo: "/brands/aws.svg",
   },
 ];
 
 export const MARQUEE_ITEMS = [
+  "C# · .NET",
+  "SQL Server",
   "React",
   "TypeScript",
   "Node.js",
-  ".NET",
-  "SQL Server",
+  "Tauri · Rust",
+  "Laravel",
+  "Next.js",
+  "Supabase",
+  "MediaPipe",
   "AWS",
   "Huawei Cloud",
-  "MediaPipe",
-  "React Native",
-  "Supabase",
-  "Astro",
-  "Power BI",
 ];

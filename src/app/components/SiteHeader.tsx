@@ -7,7 +7,6 @@ import { Close, Menu } from "./Icons";
 const NAV = [
   { href: "#enfoque", label: "Enfoque" },
   { href: "#proyectos", label: "Proyectos" },
-  { href: "#stack", label: "Stack" },
   { href: "#trayectoria", label: "Trayectoria" },
 ];
 
@@ -83,7 +82,7 @@ export default function SiteHeader() {
         <div className="site-header-actions">
           <ThemeToggle />
           <a href="#contacto" className="btn btn-primary btn-small header-cta">
-            Hablemos
+            Conecta conmigo
           </a>
           <button
             ref={toggleRef}
@@ -113,8 +112,8 @@ export default function SiteHeader() {
             </a>
           ))}
           <a href="#contacto" onClick={() => setOpen(false)}>
-            <span className="mobile-nav-index">05</span>
-            Contacto
+            <span className="mobile-nav-index">04</span>
+            Conecta conmigo
           </a>
         </nav>
       </div>

@@ -227,7 +227,12 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
             <Close width={20} height={20} />
           </button>
 
-          <div className="case-body">
+          <div
+            className="case-body"
+            tabIndex={0}
+            role="region"
+            aria-label="Detalle del caso"
+          >
             <div className="case-chips">
               <span className="case-cat" data-cat={project.primaryCategory}>
                 {CATEGORY_LABEL[project.primaryCategory]}
@@ -245,9 +250,7 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
               {project.title}
             </h1>
             <p className="case-meta">
-              <span>{project.role}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.period}</span>
+              {project.role} · {project.period}
             </p>
 
             <p className="case-overview">{project.overview}</p>

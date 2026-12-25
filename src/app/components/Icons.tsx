@@ -151,6 +151,14 @@ export const Sparkle = (p: IconProps) => (
   </Svg>
 );
 
+export const Trophy = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
+    <path d="M8 6H5a2 2 0 0 0 2 4h1M16 6h3a2 2 0 0 1-2 4h-1" />
+    <path d="M12 13v4M8.5 20h7M10 17h4" />
+  </Svg>
+);
+
 export const GraduationCap = (p: IconProps) => (
   <Svg {...p}>
     <path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z" />
