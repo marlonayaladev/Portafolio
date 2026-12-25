@@ -6,20 +6,12 @@ import LimaClock from "./components/LimaClock";
 import {
   ArrowUp,
   ArrowUpRight,
-  Compass,
   Download,
   Github,
-  Layers,
   Linkedin,
-  Workflow,
+  Sparkle,
 } from "./components/Icons";
-import { CERTIFICATIONS, PILLARS, SOCIALS, TIMELINE } from "./data/site";
-
-const PILLAR_ICONS = {
-  layers: Layers,
-  workflow: Workflow,
-  compass: Compass,
-} as const;
+import { CERTIFICATIONS, SOCIALS, TIMELINE } from "./data/site";
 
 /* Resalta "Hoy" dentro de los períodos para que se note qué es actual. */
 function Period({ value }: { value: string }) {
@@ -48,66 +40,7 @@ export default function Home() {
         <Marquee />
 
         {/* ------------------------------------------------------------ */}
-        {/* 01 — Enfoque                                                 */}
-        {/* ------------------------------------------------------------ */}
-        <section
-          id="enfoque"
-          className="section about"
-          aria-labelledby="enfoque-title"
-        >
-          <div className="container">
-            <div className="focus-banner reveal">
-              <div className="focus-banner-main">
-                <p className="kicker">
-                  <span>01</span> Enfoque
-                </p>
-                <h2 id="enfoque-title" className="focus-banner-title">
-                  Pienso en <em>sistemas</em>, no en pantallas.
-                </h2>
-              </div>
-              <p className="focus-banner-text">
-                <strong>+5 años de experiencia</strong> construyendo software,
-                donde se cruzan la arquitectura, los datos y el negocio. Estos
-                son los tres principios con los que abordo cada proyecto.
-              </p>
-            </div>
-
-            <div className="about-grid">
-              {PILLARS.map((pillar) => {
-                const Icon = PILLAR_ICONS[pillar.icon];
-                return (
-                  <article
-                    key={pillar.num}
-                    className="about-card reveal"
-                    data-cat={pillar.accent}
-                  >
-                    <div className="about-card-top">
-                      <span className="about-num">{pillar.num}</span>
-                      <span className="about-icon">
-                        <Icon width={22} height={22} />
-                      </span>
-                    </div>
-                    <h3>{pillar.title}</h3>
-                    <p>{pillar.text}</p>
-                    <ul className="about-tags" aria-label="Temas">
-                      {pillar.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------ */}
-        {/* 02 — Proyectos (interactivo, cliente)                        */}
-        {/* ------------------------------------------------------------ */}
-        <Projects />
-
-        {/* ------------------------------------------------------------ */}
-        {/* 03 — Trayectoria                                             */}
+        {/* 01 — Experiencia                                             */}
         {/* ------------------------------------------------------------ */}
         <section
           id="trayectoria"
@@ -118,7 +51,7 @@ export default function Home() {
             <div className="section-head reveal">
               <div>
                 <p className="kicker">
-                  <span>03</span> Trayectoria
+                  <span>01</span> Experiencia
                 </p>
                 <h2 id="trayectoria-title" className="section-title">
                   Dónde he <em>sumado</em> kilómetros.
@@ -242,6 +175,52 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* ------------------------------------------------------------ */}
+        {/* 02 — Enfoque (banner)                                        */}
+        {/* ------------------------------------------------------------ */}
+        <section
+          id="enfoque"
+          className="section about"
+          aria-labelledby="enfoque-title"
+        >
+          <div className="container">
+            <div className="focus-band reveal">
+              <div className="focus-band-bg" aria-hidden="true">
+                <span className="focus-band-ghost">SISTEMAS</span>
+                <Sparkle className="focus-band-star" />
+              </div>
+
+              <div className="focus-band-copy">
+                <p className="kicker">
+                  <span>02</span> Enfoque
+                </p>
+                <h2 id="enfoque-title" className="focus-band-title">
+                  Pienso en <em>sistemas</em>,
+                  <br />
+                  no en pantallas.
+                </h2>
+                <p className="focus-band-text">
+                  Construyo software donde se cruzan la arquitectura, los datos
+                  y el negocio: desde el requerimiento hasta producción.
+                </p>
+              </div>
+
+              <div className="focus-band-stat">
+                <span className="focus-band-num">+5</span>
+                <span className="focus-band-label">años de experiencia</span>
+                <span className="focus-band-sub">
+                  construyendo software de punta a punta
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------ */}
+        {/* 03 — Proyectos (interactivo, cliente)                        */}
+        {/* ------------------------------------------------------------ */}
+        <Projects />
 
         {/* ------------------------------------------------------------ */}
         {/* 04 — Conecta conmigo                                         */}

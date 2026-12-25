@@ -41,42 +41,6 @@ export const MEDALS: Medal[] = [
   },
 ];
 
-export interface Pillar {
-  num: string;
-  title: string;
-  text: string;
-  tags: string[];
-  accent: AccentId;
-  icon: "layers" | "workflow" | "compass";
-}
-
-export const PILLARS: Pillar[] = [
-  {
-    num: "01",
-    title: "Arquitectura que aguanta",
-    text: "Modernizo monolitos y diseño ecosistemas Full-Stack donde la integridad transaccional y la disponibilidad de los datos no se negocian.",
-    tags: ["Sistemas críticos", "Alta disponibilidad"],
-    accent: "backend",
-    icon: "layers",
-  },
-  {
-    num: "02",
-    title: "Del requerimiento a producción",
-    text: "Cubro el ciclo completo (SDLC): traduzco requerimientos complejos en aplicaciones escalables, rápidas y mantenibles, con foco en rendimiento real.",
-    tags: ["SDLC", "Web Vitals"],
-    accent: "web",
-    icon: "workflow",
-  },
-  {
-    num: "03",
-    title: "Producto con criterio",
-    text: "Como CEO de Codificado lidero una firma peruana de ingeniería de software. Construimos SaaS B2B —incluida una plataforma contable que automatiza procesos ante SUNAT para MYPES— y cuido cada entrega de principio a fin.",
-    tags: ["CEO · Codificado", "SaaS B2B · SUNAT"],
-    accent: "ia",
-    icon: "compass",
-  },
-];
-
 export interface TimelineItem {
   period: string;
   current?: boolean;

@@ -8,11 +8,12 @@ El enfoque es **presentarse, no venderse**: una identidad propia — *Atelier de
 
 - **Hero editorial** compacto (cabe en un primer viewport de portátil con las 3 medallas visibles): disco solar con inclinación 3D que sigue al cursor, recorte de Marlon, etiquetas flotantes con parallax y constelación de nodos en `<canvas>`.
 - **Medallas en el perfil**: Huawei ICT Academy, AWS Academy y 3× Hackathon Winner, con logos reales.
-- **Enfoque como banner**: una franja compacta con la idea "+5 años de experiencia…" y, debajo, las tres tarjetas de principios.
+- **Enfoque como banner de manifiesto**: una franja protagonista con “Pienso en sistemas, no en pantallas.” y el **+5 años de experiencia** en grande (sin tarjetas debajo).
+- **Experiencia primero**: la trayectoria va justo debajo del hero; después el banner de enfoque, los proyectos y “Conecta conmigo”.
 - **Tema claro / oscuro** ("Papel" y "Noche") persistente en `localStorage`, sin parpadeo al cargar.
 - **Marquee de tecnologías** con control visible de pausa (WCAG 2.2.2).
 - **7 proyectos** con **portadas diseñadas propias** (ningún diseño se repite) y **filtros por especialidad** (Todos · Producto & Web · Sistemas & Datos · IA & Cloud). Las capturas reales quedan como medios secundarios en el carrusel de cada caso. El filtrado usa la **View Transitions API** con fallback inmediato si el navegador no la soporta o el usuario pide menos movimiento:
-  1. **SysckNet** — sistema integral de gestión textil (portada ilustrativa; código y datos confidenciales).
+  1. **SysckNet** — ERP textil legacy en producción (C# · WinForms · .NET, SQL Server/Oracle, Crystal Reports): stickers, packing lists, Recap vs Status PV y resúmenes para agente aduanero (portada ilustrativa creada desde la interfaz real; código y datos confidenciales).
   2. **Coso** — app de escritorio para Windows (Tauri 2 + Rust + TypeScript), +142 usuarios activos y aportes de la comunidad.
   3. **Campus Virtual** — Escuela de Material de Guerra y otras escuelas de la Villa Militar de Chorrillos.
   4. **Que Buena Peli** — streaming legal con una suscripción + Pluto TV; adquirido por un cliente.
@@ -81,7 +82,7 @@ public/
 
 ## Contenido y fuentes
 
-- **Portadas**: los banners de Coso, Campus Virtual, Que Buena Peli, App Cobrar, LSP Live y Matemath son diseños propios hechos para el portafolio; las capturas reales de cada producto se conservan como medios secundarios dentro del caso. La portada de SysckNet (`syscknet-1.webp`, `syscknet-2.webp`) es ilustrativa y se creó a partir de la estructura real del aplicativo (áreas, módulos, fondo textil y logo de Cotton Knit), sin datos confidenciales.
+- **Portadas**: los banners de Coso, Campus Virtual, Que Buena Peli, App Cobrar, LSP Live y Matemath son diseños propios hechos para el portafolio; las capturas reales de cada producto se conservan como medios secundarios dentro del caso. La portada de SysckNet (`syscknet-1.webp`) recrea la interfaz real del ERP legacy (ventana WinForms de generación de stickers, Crystal Reports y ventana de Recap vs Status PV) con datos de ejemplo; `syscknet-2.webp` es un mapa ilustrativo de sus 17 áreas. No contienen información confidencial.
 - **Coso**: datos públicos del proyecto (+142 usuarios activos y aportes de la comunidad). Capturas del sitio oficial.
 - **Campus Virtual**: captura de la pantalla de acceso institucional proporcionada por Marlon.
 - **Que Buena Peli**: proyecto adquirido por un cliente. Capturas de la interfaz del producto (marca de desarrollo en el repo: ULTRA), tomadas del repositorio local.

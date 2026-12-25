@@ -88,15 +88,15 @@ export default function Projects() {
         <div className="section-head reveal">
           <div>
             <p className="kicker">
-              <span>02</span> Proyectos
+              <span>03</span> Proyectos
             </p>
             <h2 id="proyectos-title" className="section-title">
               Trabajo que ya está <em>en producción.</em>
             </h2>
           </div>
           <p className="section-lead">
-            Siete proyectos en producción y varios más que no puedo mostrar.
-            Filtra por especialidad y abre cada caso para ver el detalle.
+            Siete proyectos destacados. Filtra por especialidad y abre cada caso
+            para ver el detalle.
           </p>
         </div>
 

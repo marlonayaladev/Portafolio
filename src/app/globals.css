@@ -1189,59 +1189,105 @@ ol {
 }
 
 /* --------------------------------------------------------------------------
-   8. Enfoque
+   8. Enfoque — banner de manifiesto
    -------------------------------------------------------------------------- */
-.focus-banner {
+.about {
+  padding-block: clamp(56px, 6.5vw, 92px);
+}
+
+.focus-band {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 40px;
-  margin-bottom: clamp(16px, 2vw, 24px);
-  padding: clamp(17px, 2vw, 24px) clamp(20px, 2.6vw, 30px) clamp(17px, 2vw, 24px)
-    clamp(24px, 3vw, 34px);
-  border-radius: 22px;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(34px, 4.4vw, 64px) clamp(26px, 4.4vw, 64px);
+  border-radius: 32px;
   border: 1px solid var(--line);
   background:
-    radial-gradient(90% 140% at 0% 50%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 58%),
-    radial-gradient(80% 140% at 100% 50%, color-mix(in srgb, var(--accent-3) 11%, transparent), transparent 60%),
+    radial-gradient(95% 130% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 56%),
+    radial-gradient(75% 120% at 100% 100%, color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 58%),
+    radial-gradient(60% 100% at 80% 0%, color-mix(in srgb, var(--accent-3) 15%, transparent), transparent 60%),
     var(--card);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
-.focus-banner::before {
+.focus-band::before {
   content: "";
   position: absolute;
-  top: 14px;
-  bottom: 14px;
-  left: 0;
-  width: 3px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(80% 100% at 25% 20%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(80% 100% at 25% 20%, #000 0%, transparent 78%);
+  pointer-events: none;
 }
 
-.focus-banner-main {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+.focus-band::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2) 48%, var(--accent-3));
+  opacity: 0.92;
 }
 
-.focus-banner .kicker {
-  margin-bottom: 0;
+.focus-band-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
-.focus-banner-title {
+.focus-band-ghost {
+  position: absolute;
+  right: -1%;
+  bottom: -15%;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  font-size: clamp(7rem, 15vw, 14rem);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 13%, transparent);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.focus-band-star {
+  position: absolute;
+  top: 9%;
+  right: 5%;
+  width: clamp(110px, 13vw, 190px);
+  height: auto;
+  color: var(--accent);
+  opacity: 0.16;
+}
+
+.focus-band-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.focus-band .kicker {
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+}
+
+.focus-band-title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.35rem, 4.7vw, 4.1rem);
   font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.032em;
+  line-height: 0.96;
+  letter-spacing: -0.038em;
   color: var(--text);
 }
 
-.focus-banner-title em {
+.focus-band-title em {
   padding-right: 0.04em;
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
@@ -1251,116 +1297,75 @@ ol {
   color: var(--accent);
 }
 
-.focus-banner-text {
-  flex: 1 1 380px;
+.focus-band-text {
   max-width: 50ch;
-  font-size: 0.92rem;
-  line-height: 1.65;
+  margin-top: clamp(16px, 2vw, 24px);
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  line-height: 1.66;
   color: var(--text-2);
 }
 
-.focus-banner-text strong {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 22px);
-}
-
-.about-card {
+.focus-band-stat {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  min-height: 310px;
-  padding: clamp(22px, 2.5vw, 32px);
-  border-radius: 24px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  overflow: hidden;
-  transition:
-    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+  align-items: flex-start;
+  padding-left: clamp(20px, 2.6vw, 40px);
+  border-left: 1px dashed var(--line-2);
 }
 
-.about-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--cat-color), transparent 78%);
-  opacity: 0.85;
+.focus-band-num {
+  padding-right: 0.06em;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(5.2rem, 9vw, 8.4rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 30px color-mix(in srgb, var(--accent) 32%, transparent));
 }
 
-.about-card:hover {
-  transform: translateY(-6px);
-  border-color: color-mix(in srgb, var(--cat-color) 45%, var(--line));
-  box-shadow: var(--shadow);
-}
-
-.about-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.about-num {
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--cat-color) 38%, transparent);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  color: var(--cat-color);
-}
-
-.about-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--cat-color) 28%, transparent);
-  background: color-mix(in srgb, var(--cat-color) 12%, transparent);
-  color: var(--cat-color);
-}
-
-.about-card h3 {
-  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
-  line-height: 1.12;
-  letter-spacing: -0.022em;
+.focus-band-label {
+  margin-top: 14px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.05rem, 1.4vw, 1.32rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
-.about-card p {
-  font-size: 0.94rem;
-  line-height: 1.68;
-  color: var(--text-2);
-}
-
-.about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 14px;
-}
-
-.about-tags li {
-  padding: 5px 9px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+.focus-band-sub {
+  margin-top: 5px;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.64rem;
-  letter-spacing: 0.05em;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .focus-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .focus-band-stat {
+    padding-top: 22px;
+    padding-left: 0;
+    border-top: 1px dashed var(--line-2);
+    border-left: 0;
+  }
+
+  .focus-band-ghost {
+    bottom: -8%;
+    font-size: clamp(5rem, 22vw, 8rem);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3258,6 +3263,10 @@ ol {
     animation: slide-down 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
+  .focus-band-star {
+    animation: spin 120s linear infinite;
+  }
+
   .timeline-item.is-current .timeline-card {
     animation: current-glow 3.8s ease-in-out infinite;
   }
@@ -3311,9 +3320,6 @@ ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 960px) {
@@ -3364,16 +3370,6 @@ ol {
 
   .case-body {
     padding: 24px 22px 24px;
-  }
-}
-
-@media (max-width: 860px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-card {
-    min-height: 0;
   }
 }
 
@@ -3518,7 +3514,6 @@ ol {
   }
 
   .pcard:hover,
-  .about-card:hover,
   .timeline-card:hover,
   .more-tile,
   .pcard:hover .pcard-media img,

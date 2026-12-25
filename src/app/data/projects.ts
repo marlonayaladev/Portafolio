@@ -52,32 +52,34 @@ export const PROJECTS: Project[] = [
   {
     id: "syscknet",
     index: "01",
-    title: "SysckNet — Sistema integral de gestión textil",
+    title: "SysckNet — ERP textil legacy en producción",
     tagline:
-      "El sistema del que dependen varias áreas de una operación textil completa: 17 áreas conectadas en un solo núcleo. Desarrollo funciones para automatizar procesos y hoy estoy a cargo del 100% del aplicativo.",
+      "El sistema del que dependen varias áreas de una operación textil completa: una app legacy en C# y WinForms que conecta 17 áreas. Desarrollo funciones para automatizar procesos y hoy estoy a cargo del 100% del aplicativo.",
     categories: ["backend"],
     primaryCategory: "backend",
     role: "Encargado al 100% del aplicativo · Desarrollador de Sistemas",
     period: "2026 — Hoy",
     year: "Actual",
     overview:
-      "SysckNet es el sistema empresarial del que dependen las distintas áreas de una operación textil: del planeamiento y la tejeduría a la tintorería, los acabados, almacenes, logística, confecciones, comercial, contabilidad, contraloría y exportaciones. Desarrollo nuevas funciones para automatizar y facilitar el proceso de varias áreas, y hoy soy el encargado al 100% de la aplicación: la mantengo óptima y estable, consciente de lo grande y crítica que es para quienes la usan todos los días. El código y los datos son confidenciales; la portada es una vista ilustrativa.",
+      "SysckNet es el sistema empresarial legacy —C# y WinForms sobre .NET, con SQL Server y Oracle— del que dependen las distintas áreas de una operación textil: Comercial, Logística, Acabados, Exportaciones, Planeamiento, Desarrollo de Tela, Calidad, Finanzas y más. Genera stickers de exportación con Crystal Reports, packing lists, resúmenes para el agente aduanero y conciliaciones como Recap vs Status PV. Desarrollo nuevas funciones para automatizar y facilitar el proceso de varias áreas, y hoy soy el encargado al 100% de la aplicación: la mantengo óptima y estable, consciente de lo grande y crítica que es para quienes la usan todos los días. El código y los datos son confidenciales; la portada es ilustrativa.",
     demoNote:
-      "Código y datos confidenciales de la empresa. Portada ilustrativa basada en la estructura real del sistema; los datos son ficticios.",
+      "Código y datos confidenciales de la empresa. Portada ilustrativa basada en la interfaz real del sistema; los datos son de ejemplo.",
     impact:
       "Automatización de procesos en múltiples áreas y continuidad operativa: soy el responsable de mantener SysckNet óptimo y estable para todas las áreas que dependen de él.",
     highlights: [
-      "17 áreas conectadas: Planeamiento, Tejeduría, Tintorería, Acabados, Almacenes, Logística, Confecciones, Comercial, Exportaciones, Contabilidad, Calidad, Contraloría…",
+      "Stickers y etiquetas de exportación con Crystal Reports",
+      "Conciliación Recap vs Status PV: cantidades, precios y fechas por estilo, color y talla",
+      "Packing lists y resúmenes de pedidos para el agente aduanero",
+      "Módulos por área: Comercial, Logística, Acabados, Exportaciones, Planeamiento, Calidad, Finanzas y EDI",
       "Nuevas funciones para automatizar y facilitar el proceso de varias áreas",
       "Encargado al 100% del aplicativo: desarrollo, mejoras y mantenimiento",
-      "Aplicación crítica y de gran escala, con muchas áreas dependiendo de ella",
     ],
-    stack: ["C# · .NET", "WinForms", "ASP.NET MVC", "SQL Server", "Oracle", "Reportes", "Exportaciones"],
+    stack: ["C# · .NET", "WinForms", "SQL Server · Oracle", "Crystal Reports", "Packing · EDI", "ASP.NET MVC"],
     media: [
       {
         type: "image",
         src: "/projects/syscknet-1.webp",
-        alt: "Portada ilustrativa de SysckNet con el panel de operaciones",
+        alt: "Portada ilustrativa de SysckNet con la ventana WinForms de generación de stickers y Crystal Reports",
       },
       {
         type: "image",

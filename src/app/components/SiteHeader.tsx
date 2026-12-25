@@ -5,9 +5,9 @@ import ThemeToggle from "./ThemeToggle";
 import { Close, Menu } from "./Icons";
 
 const NAV = [
+  { href: "#trayectoria", label: "Experiencia" },
   { href: "#enfoque", label: "Enfoque" },
   { href: "#proyectos", label: "Proyectos" },
-  { href: "#trayectoria", label: "Trayectoria" },
 ];
 
 export default function SiteHeader() {
