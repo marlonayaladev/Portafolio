@@ -19,7 +19,7 @@ export const MEDALS: Medal[] = [
   {
     id: "huawei",
     title: "Huawei ICT Academy",
-    subtitle: "Cloud Infrastructure & AI Services",
+    subtitle: "Cloud & AI",
     kind: "logo",
     logo: "/brands/huawei.svg",
     ribbon: "#E60012",
@@ -35,7 +35,7 @@ export const MEDALS: Medal[] = [
   {
     id: "hackathon",
     title: "3× Hackathon Winner",
-    subtitle: "Tres hackatones ganadas en equipo",
+    subtitle: "En equipo",
     kind: "gold",
     ribbon: "#B93D12",
   },

@@ -175,25 +175,6 @@ export default function Projects() {
                       height={500}
                     />
                   )}
-                  <span className="pcard-index" aria-hidden="true">
-                    {project.index}
-                  </span>
-                  <span className="pcard-badge">
-                    {project.confidential ? (
-                      <>
-                        <Lock width={12} height={12} />
-                        Próximamente
-                      </>
-                    ) : (
-                      CATEGORY_LABEL[project.primaryCategory]
-                    )}
-                  </span>
-                  {project.stat ? (
-                    <span className="pcard-stat">
-                      <strong>{project.stat.value}</strong>
-                      <span>{project.stat.label}</span>
-                    </span>
-                  ) : null}
                 </div>
 
                 <div className="pcard-body">

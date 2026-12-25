@@ -115,8 +115,13 @@ export const PROJECTS: Project[] = [
     media: [
       {
         type: "image",
+        src: "/projects/coso-banner.webp",
+        alt: "Portada de Coso: icono, nombre y la frase La isla que le faltaba a Windows",
+      },
+      {
+        type: "image",
         src: "/projects/coso-1.webp",
-        alt: "Portada del sitio oficial de Coso",
+        alt: "Sitio oficial de Coso",
       },
       {
         type: "image",
@@ -169,6 +174,11 @@ export const PROJECTS: Project[] = [
     media: [
       {
         type: "image",
+        src: "/projects/campus-banner.webp",
+        alt: "Portada del Campus Virtual de la Escuela de Material de Guerra",
+      },
+      {
+        type: "image",
         src: "/projects/campus-1.webp",
         alt: "Pantalla de acceso del Campus Virtual de la Escuela de Material de Guerra",
       },
@@ -205,8 +215,13 @@ export const PROJECTS: Project[] = [
     media: [
       {
         type: "image",
+        src: "/projects/quebuena-banner.webp",
+        alt: "Portada de Que Buena Peli: una suscripción, todas las plataformas y TV gratis por Pluto TV",
+      },
+      {
+        type: "image",
         src: "/projects/quebuena-1.webp",
-        alt: "Portada de Que Buena Peli con el carrusel de tendencias",
+        alt: "Pantalla de inicio de Que Buena Peli con el carrusel de tendencias",
       },
       {
         type: "image",
@@ -256,8 +271,13 @@ export const PROJECTS: Project[] = [
     media: [
       {
         type: "image",
+        src: "/projects/appcobrar-banner.webp",
+        alt: "Portada de App Cobrar: cobra lo que te deben sin perseguir a nadie",
+      },
+      {
+        type: "image",
         src: "/projects/appcobrar-1.webp",
-        alt: "Portada de App Cobrar con el resumen de cartera",
+        alt: "Sitio de App Cobrar con el resumen de cartera",
       },
       {
         type: "image",
@@ -298,6 +318,11 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["React", "Vite", "MediaPipe", "k-NN + DTW", "Edge AI"],
     media: [
+      {
+        type: "image",
+        src: "/projects/lsp-banner.webp",
+        alt: "Portada de LSP Live con una mano de landmarks y la seña HOLA detectada",
+      },
       {
         type: "image",
         src: "/projects/lsp-live-1.webp",
@@ -352,6 +377,11 @@ export const PROJECTS: Project[] = [
     ],
     stack: ["React", "Node.js", "Web Vitals", "Arquitectura de componentes"],
     media: [
+      {
+        type: "image",
+        src: "/projects/matemath-banner.webp",
+        alt: "Portada de Matemath: −60% en tiempo de carga tras migrar de WordPress a React y Node.js",
+      },
       {
         type: "image",
         src: "/projects/matemath-1.webp",

@@ -6,11 +6,12 @@ El enfoque es **presentarse, no venderse**: una identidad propia — *Atelier de
 
 ## Lo que incluye
 
-- **Hero editorial** con disco solar, recorte de Marlon, etiquetas flotantes con parallax y una constelación de nodos dibujada en `<canvas>` (pausable, con `IntersectionObserver` y `prefers-reduced-motion`).
+- **Hero editorial** compacto (cabe en un primer viewport de portátil con las 3 medallas visibles): disco solar con inclinación 3D que sigue al cursor, recorte de Marlon, etiquetas flotantes con parallax y constelación de nodos en `<canvas>`.
 - **Medallas en el perfil**: Huawei ICT Academy, AWS Academy y 3× Hackathon Winner, con logos reales.
+- **Enfoque como banner**: una franja compacta con la idea "+5 años de experiencia…" y, debajo, las tres tarjetas de principios.
 - **Tema claro / oscuro** ("Papel" y "Noche") persistente en `localStorage`, sin parpadeo al cargar.
 - **Marquee de tecnologías** con control visible de pausa (WCAG 2.2.2).
-- **7 proyectos** con **filtros por especialidad** (Todos · Producto & Web · Sistemas & Datos · IA & Cloud). El filtrado usa la **View Transitions API** con fallback inmediato si el navegador no la soporta o el usuario pide menos movimiento:
+- **7 proyectos** con **portadas diseñadas propias** (ningún diseño se repite) y **filtros por especialidad** (Todos · Producto & Web · Sistemas & Datos · IA & Cloud). Las capturas reales quedan como medios secundarios en el carrusel de cada caso. El filtrado usa la **View Transitions API** con fallback inmediato si el navegador no la soporta o el usuario pide menos movimiento:
   1. **SysckNet** — sistema integral de gestión textil (portada ilustrativa; código y datos confidenciales).
   2. **Coso** — app de escritorio para Windows (Tauri 2 + Rust + TypeScript), +142 usuarios activos y aportes de la comunidad.
   3. **Campus Virtual** — Escuela de Material de Guerra y otras escuelas de la Villa Militar de Chorrillos.
@@ -75,12 +76,12 @@ public/
   Marlon-Ayala-CV.pdf     # CV descargable
   og.jpg                  # imagen Open Graph 1200×630
   brands/                 # logos reales: AWS, Huawei, Universidad de Lima, Cotton Knit, marca de Codificado
-  projects/               # capturas optimizadas a WebP de los 7 proyectos
+  projects/               # portadas (banners) diseñadas y capturas reales optimizadas a WebP
 ```
 
 ## Contenido y fuentes
 
-- **SysckNet**: las portadas (`syscknet-1.webp`, `syscknet-2.webp`) son ilustrativas, creadas a partir de la estructura real del aplicativo (áreas, módulos y fondo textil del propio sistema). No contienen datos ni capturas confidenciales.
+- **Portadas**: los banners de Coso, Campus Virtual, Que Buena Peli, App Cobrar, LSP Live y Matemath son diseños propios hechos para el portafolio; las capturas reales de cada producto se conservan como medios secundarios dentro del caso. La portada de SysckNet (`syscknet-1.webp`, `syscknet-2.webp`) es ilustrativa y se creó a partir de la estructura real del aplicativo (áreas, módulos, fondo textil y logo de Cotton Knit), sin datos confidenciales.
 - **Coso**: datos públicos del proyecto (+142 usuarios activos y aportes de la comunidad). Capturas del sitio oficial.
 - **Campus Virtual**: captura de la pantalla de acceso institucional proporcionada por Marlon.
 - **Que Buena Peli**: proyecto adquirido por un cliente. Capturas de la interfaz del producto (marca de desarrollo en el repo: ULTRA), tomadas del repositorio local.

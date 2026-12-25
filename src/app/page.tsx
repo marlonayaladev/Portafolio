@@ -56,21 +56,19 @@ export default function Home() {
           aria-labelledby="enfoque-title"
         >
           <div className="container">
-            <div className="section-head reveal">
-              <div>
+            <div className="focus-banner reveal">
+              <div className="focus-banner-main">
                 <p className="kicker">
                   <span>01</span> Enfoque
                 </p>
-                <h2 id="enfoque-title" className="section-title">
-                  Pienso en <em>sistemas</em>,
-                  <br />
-                  no en pantallas.
+                <h2 id="enfoque-title" className="focus-banner-title">
+                  Pienso en <em>sistemas</em>, no en pantallas.
                 </h2>
               </div>
-              <p className="section-lead">
-                +5 años de experiencia construyendo software, donde se cruzan
-                la arquitectura, los datos y el negocio. Estos son los tres
-                principios con los que abordo cada proyecto.
+              <p className="focus-banner-text">
+                <strong>+5 años de experiencia</strong> construyendo software,
+                donde se cruzan la arquitectura, los datos y el negocio. Estos
+                son los tres principios con los que abordo cada proyecto.
               </p>
             </div>
 
