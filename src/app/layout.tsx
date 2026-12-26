@@ -33,7 +33,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://marlonayala.netlify.app";
+const SITE_URL = "https://marlon-ayala-portafolio.vercel.app";
 const TITLE = "Marlon Ayala — Ingeniero de Software | Lima, Perú";
 const DESCRIPTION =
   "Portafolio de Marlon Ayala (marlonayaladev), ingeniero de software en Lima, Perú. Desarrollador de Sistemas y Analista de Datos en Cotton Knit y CEO de Codificado. Sistemas empresariales, producto Full-Stack, cloud e IA.";
