@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { MEDALS } from "../data/site";
+import { MEDALS, SOCIALS } from "../data/site";
+import { asset } from "../lib/asset";
 import { ArrowDown, Download, Github, Linkedin, Trophy } from "./Icons";
 
 type NodeParticle = {
@@ -253,7 +254,7 @@ export default function Hero() {
               Ver proyectos
               <ArrowDown className="icon-down" width={18} height={18} />
             </a>
-            <a className="btn btn-ghost" href="/Marlon-Ayala-CV.pdf" download>
+            <a className="btn btn-ghost" href={SOCIALS.cv} download>
               Descargar CV
               <Download width={18} height={18} />
             </a>
@@ -332,7 +333,7 @@ export default function Hero() {
 
           <img
             className="hero-figure"
-            src="/modelo.png"
+            src={asset("/modelo.png")}
             alt=""
             width={504}
             height={495}

@@ -16,6 +16,7 @@ import {
   type Project,
 } from "../data/projects";
 import ProjectDialog from "./ProjectDialog";
+import { asset } from "../lib/asset";
 import { ArrowUpRight, Lock } from "./Icons";
 
 type ViewTransitionDocument = Document & {
@@ -65,7 +66,7 @@ export default function Projects() {
     const first = project.media[0];
     if (first?.type === "image") {
       const image = new Image();
-      image.src = first.src;
+      image.src = asset(first.src);
     }
   };
 
@@ -157,8 +158,8 @@ export default function Projects() {
                 >
                   {isVideo ? (
                     <video
-                      src={cover.src}
-                      poster={cover.poster}
+                      src={asset(cover.src)}
+                      poster={cover.poster ? asset(cover.poster) : undefined}
                       muted
                       loop
                       playsInline
@@ -167,7 +168,7 @@ export default function Projects() {
                     />
                   ) : (
                     <img
-                      src={cover.src}
+                      src={asset(cover.src)}
                       alt=""
                       loading="lazy"
                       decoding="async"

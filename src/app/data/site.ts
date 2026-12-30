@@ -1,7 +1,9 @@
+﻿import { asset } from "../lib/asset";
+
 export const SOCIALS = {
   github: "https://github.com/marlonayaladev",
   linkedin: "https://www.linkedin.com/in/marlon-ayala/",
-  cv: "/Marlon-Ayala-CV.pdf",
+  cv: asset("/Marlon-Ayala-CV.pdf"),
 } as const;
 
 export type AccentId = "web" | "backend" | "ia" | "neutral";
@@ -21,7 +23,7 @@ export const MEDALS: Medal[] = [
     title: "Huawei ICT Academy",
     subtitle: "Cloud & AI",
     kind: "logo",
-    logo: "/brands/huawei.svg",
+    logo: asset("/brands/huawei.svg"),
     ribbon: "#E60012",
   },
   {
@@ -29,7 +31,7 @@ export const MEDALS: Medal[] = [
     title: "AWS Academy",
     subtitle: "Cloud",
     kind: "logo",
-    logo: "/brands/aws.svg",
+    logo: asset("/brands/aws.svg"),
     ribbon: "#F59E0B",
   },
   {
@@ -60,7 +62,7 @@ export const TIMELINE: TimelineItem[] = [
     accent: "backend",
     role: "Desarrollador de Sistemas & Analista de Datos",
     company: "Cotton Knit",
-    logo: "/brands/cotton-knit.webp",
+    logo: asset("/brands/cotton-knit.webp"),
     text: "Desarrollo sistemas internos y análisis de datos para la operación textil. Estoy a cargo al 100% de SysckNet, el sistema del que dependen varias áreas de la empresa, y construyo nuevas funciones para automatizar sus procesos.",
     tags: ["Sistemas", "Datos", "SysckNet"],
   },
@@ -70,7 +72,7 @@ export const TIMELINE: TimelineItem[] = [
     accent: "web",
     role: "CEO & Arquitecto de Software",
     company: "Codificado",
-    logo: "/brands/codificado-mark.svg",
+    logo: asset("/brands/codificado-mark.svg"),
     text: "Fundé y lidero una firma peruana de ingeniería de software especializada en SaaS B2B. Diseño la arquitectura de nuestra plataforma contable —automatización de procesos vinculados a SUNAT para MYPES— y lidero al equipo auditando cada entrega.",
     tags: ["CEO", "SaaS B2B", "SUNAT"],
   },
@@ -114,14 +116,14 @@ export const CERTIFICATIONS: Certification[] = [
     name: "Huawei ICT Academy",
     detail: "Cloud Infrastructure & AI Services · 2026",
     accent: "backend",
-    logo: "/brands/huawei.svg",
+    logo: asset("/brands/huawei.svg"),
   },
   {
     org: "AWS",
     name: "AWS Academy",
     detail: "Cloud · 2026",
     accent: "ia",
-    logo: "/brands/aws.svg",
+    logo: asset("/brands/aws.svg"),
   },
 ];
 

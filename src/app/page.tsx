@@ -12,6 +12,7 @@ import {
   Sparkle,
 } from "./components/Icons";
 import { CERTIFICATIONS, SOCIALS, TIMELINE } from "./data/site";
+import { asset } from "./lib/asset";
 
 /* Resalta "Hoy" dentro de los períodos para que se note qué es actual. */
 function Period({ value }: { value: string }) {
@@ -123,7 +124,7 @@ export default function Home() {
                 <div className="edu-card reveal">
                   <span className="edu-logo">
                     <img
-                      src="/brands/ulima.svg"
+                      src={asset("/brands/ulima.svg")}
                       alt="Universidad de Lima"
                       width={540}
                       height={133}

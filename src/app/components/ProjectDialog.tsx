@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CATEGORY_LABEL, type Project } from "../data/projects";
+import { asset } from "../lib/asset";
 import {
   ArrowUpRight,
   Check,
@@ -155,8 +156,8 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
               <video
                 key={media.src}
                 className="case-media-item"
-                src={media.src}
-                poster={media.poster}
+                src={asset(media.src)}
+                poster={media.poster ? asset(media.poster) : undefined}
                 controls
                 playsInline
                 preload="metadata"
@@ -166,7 +167,7 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
               <img
                 key={media.src}
                 className="case-media-item"
-                src={media.src}
+                src={asset(media.src)}
                 alt={media.alt}
                 decoding="async"
               />
